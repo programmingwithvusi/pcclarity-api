@@ -1,0 +1,24 @@
+# deps-guard v1 (managed by agent-forge: npm run deps-guard). Local edits are overwritten on the next sync.
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directories: ["/"]
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      microsoft:
+        patterns: ["Microsoft.*", "System.*"]
+        update-types: [major, minor, patch]
+      testing:
+        patterns: ["xunit*", "NUnit*", "MSTest*", "Moq", "coverlet*", "FluentAssertions"]
+        update-types: [major, minor, patch]
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
